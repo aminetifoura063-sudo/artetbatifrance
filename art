@@ -1,0 +1,580 @@
+<!DOCTYPE htm>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Art & Bâti France – Rénovation & Traitement du Bâtiment – Toute la France</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bleu: #002395;
+      --rouge: #ED2939;
+      --orange: #E05A1A;
+      --orange-dark: #B84410;
+      --navy: #0F2540;
+      --navy2: #1A3A5C;
+      --cream: #F7F3EC;
+      --white: #FFFFFF;
+      --text: #0F1923;
+      --muted: #6B717E;
+      --border: #E2DDD5;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--text); font-family: 'Barlow', sans-serif; font-weight: 400; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
+    h1 { font-weight: 900; }
+    h2 { font-weight: 800; }
+
+```
+/* ── BANDEAU BBR top ── */
+.bbr-top {
+  height: 5px;
+  background: linear-gradient(to right, var(--bleu) 33.3%, #fff 33.3%, #fff 66.6%, var(--rouge) 66.6%);
+}
+
+/* ── HEADER ── */
+header {
+  position: fixed; top: 5px; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 52px;
+  background: var(--navy);
+}
+.logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.logo-flag { font-size: 1.2rem; }
+.logo em { font-style: normal; color: var(--rouge); }
+nav { display: flex; align-items: center; gap: 6px; }
+nav a { color: rgba(255,255,255,0.65); text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 14px; transition: color 0.2s; }
+nav a:hover { color: #fff; }
+.cta-nav { background: var(--rouge) !important; color: #fff !important; border-radius: 2px; padding: 10px 20px !important; }
+.cta-nav:hover { background: #c0001e !important; }
+
+/* ── HERO ── */
+#hero { display: grid; grid-template-columns: 55% 45%; min-height: 100vh; padding-top: 72px; }
+.hero-left {
+  background: var(--navy);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 60px;
+  position: relative; overflow: hidden;
+}
+/* barre BBR verticale gauche */
+.hero-left::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 6px; height: 100%;
+  background: linear-gradient(to bottom, var(--bleu) 33.3%, #fff 33.3%, #fff 66.6%, var(--rouge) 66.6%);
+}
+.hero-stripe {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--rouge);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 7px 16px; margin-bottom: 28px; width: fit-content;
+}
+h1 { font-size: clamp(2.8rem, 4.5vw, 4.8rem); line-height: 0.95; color: #fff; margin-bottom: 28px; }
+h1 .accent { color: var(--rouge); display: block; }
+h1 .thin { font-weight: 400; color: rgba(255,255,255,0.55); font-size: 0.52em; display: block; letter-spacing: 0.06em; margin-bottom: 6px; }
+.hero-desc { font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.75; max-width: 460px; margin-bottom: 40px; font-weight: 300; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-rouge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--rouge); color: #fff; text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 16px 30px; border-radius: 2px;
+  transition: background 0.25s, transform 0.2s;
+}
+.btn-rouge:hover { background: #c0001e; transform: translateY(-2px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent; color: #fff; text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 16px 30px; border-radius: 2px;
+  border: 2px solid rgba(255,255,255,0.2); transition: border-color 0.25s;
+}
+.btn-ghost:hover { border-color: var(--rouge); }
+.hero-stats { display: flex; gap: 0; margin-top: 52px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px; }
+.hero-stat { flex: 1; padding-right: 24px; border-right: 1px solid rgba(255,255,255,0.08); margin-right: 24px; }
+.hero-stat:last-child { border-right: none; margin-right: 0; }
+.stat-big { font-family: 'Barlow Condensed', sans-serif; font-size: 2.6rem; font-weight: 900; color: var(--rouge); line-height: 1; }
+.stat-lbl { font-size: 0.7rem; color: rgba(255,255,255,0.4); font-weight: 400; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* Hero right photo */
+.hero-right { position: relative; overflow: hidden; }
+.hero-right img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.72); }
+.hero-right::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(15,37,64,0.45) 0%, transparent 50%); }
+.hero-pill {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  background: var(--white); border-radius: 2px;
+  padding: 16px 28px;
+  display: flex; align-items: center; gap: 16px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+  white-space: nowrap; z-index: 2;
+  border-left: 5px solid var(--bleu);
+  border-right: 5px solid var(--rouge);
+}
+.pill-ico { font-size: 1.4rem; }
+.pill-lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+.pill-val { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--text); }
+.pill-val a { color: var(--text); text-decoration: none; }
+
+/* ── SECTIONS ── */
+section { padding: 96px 52px; }
+.s-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--rouge); margin-bottom: 12px;
+}
+.s-tag::before { content: ''; width: 28px; height: 3px; background: var(--rouge); display: block; }
+h2 { font-size: clamp(2.2rem, 3.5vw, 3.2rem); line-height: 1.0; margin-bottom: 16px; color: var(--navy); }
+.s-sub { color: var(--muted); font-size: 0.97rem; line-height: 1.8; max-width: 520px; margin-bottom: 48px; }
+
+/* ── PRESTATIONS ── */
+#prestations { background: #fff; }
+.grid-presta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.p-card {
+  background: var(--cream); border: 1px solid var(--border);
+  border-radius: 3px; overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.3s;
+  position: relative;
+}
+.p-card:hover { box-shadow: 0 12px 40px rgba(15,37,64,0.12); transform: translateY(-4px); }
+.p-card-img-wrap { position: relative; height: 160px; overflow: hidden; background: #ccc; }
+.p-card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p-card-body { padding: 20px 20px 24px; }
+.p-card-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--navy); margin-bottom: 7px; }
+.p-card-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+.p-card-bar { position: absolute; bottom: 0; left: 0; height: 3px; width: 0; background: var(--rouge); transition: width 0.3s; }
+.p-card:hover .p-card-bar { width: 100%; }
+
+/* bandeau BBR séparateur */
+.bbr-band {
+  height: 6px;
+  background: linear-gradient(to right, var(--bleu) 33.3%, #fff 33.3%, #fff 66.6%, var(--rouge) 66.6%);
+}
+
+/* ── POURQUOI NOUS ── */
+#pourquoi { background: var(--navy); }
+#pourquoi h2 { color: #fff; }
+#pourquoi .s-sub { color: rgba(255,255,255,0.5); margin-bottom: 40px; }
+.atouts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.atout-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-top: 4px solid var(--rouge);
+  border-radius: 2px; padding: 30px 26px;
+  transition: background 0.25s;
+}
+.atout-card:nth-child(2) { border-top-color: #fff; }
+.atout-card:nth-child(3) { border-top-color: var(--bleu); }
+.atout-card:nth-child(4) { border-top-color: var(--rouge); }
+.atout-card:nth-child(5) { border-top-color: #fff; }
+.atout-card:hover { background: rgba(255,255,255,0.09); }
+.atout-ico { font-size: 1.8rem; margin-bottom: 14px; }
+.atout-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #fff; margin-bottom: 8px; }
+.atout-desc { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+/* ── ZONE ── */
+#zone { background: #fff; }
+.zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.region-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
+.r-tag {
+  background: var(--cream); border: 1px solid var(--border);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 10px 14px; border-radius: 2px; color: var(--navy);
+  display: flex; align-items: center; gap: 8px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.r-tag:hover { border-color: var(--rouge); background: #fff; }
+.r-tag::before { content: '🇫🇷'; font-size: 0.85rem; }
+.zone-img-wrap { border-radius: 3px; overflow: hidden; box-shadow: 0 16px 48px rgba(0,0,0,0.1); position: relative; background: #ccc; }
+.zone-img-wrap img { width: 100%; display: block; }
+.zone-badge {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--bleu); color: #fff;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 16px; border-radius: 2px;
+  border-right: 4px solid var(--rouge);
+}
+
+/* ── CONTACT ── */
+#contact { background: var(--navy); }
+#contact h2 { color: #fff; }
+#contact .s-sub { color: rgba(255,255,255,0.5); }
+.contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.c-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-top: 4px solid var(--rouge);
+  border-radius: 2px; padding: 32px 26px;
+  text-align: center; transition: background 0.25s;
+}
+.c-card:nth-child(2) { border-top-color: #fff; }
+.c-card:nth-child(3) { border-top-color: var(--bleu); }
+.c-card:hover { background: rgba(255,255,255,0.09); }
+.c-icon { font-size: 1.8rem; margin-bottom: 14px; }
+.c-lbl { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+.c-val { font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.03em; color: #fff; }
+.c-val a { color: #fff; text-decoration: none; }
+.c-val a:hover { color: var(--rouge); }
+.cta-big {
+  margin-top: 48px;
+  border: 2px solid var(--rouge);
+  border-radius: 3px; padding: 52px 40px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-big::before {
+  content: '🇫🇷';
+  position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+  font-size: 4rem; opacity: 0.08;
+}
+.cta-big h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); color: #fff; margin-bottom: 10px; }
+.cta-big p { color: rgba(255,255,255,0.5); margin-bottom: 30px; }
+
+/* ── FOOTER ── */
+.bbr-footer { height: 5px; background: linear-gradient(to right, var(--bleu) 33.3%, #fff 33.3%, #fff 66.6%, var(--rouge) 66.6%); }
+footer {
+  background: #080E18;
+  padding: 28px 52px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+}
+.f-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: #fff; display: flex; align-items: center; gap: 10px; }
+.f-logo em { font-style: normal; color: var(--rouge); }
+.f-info { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .grid-presta { grid-template-columns: repeat(2, 1fr); }
+  .atouts-grid { grid-template-columns: repeat(2, 1fr); }
+  .zone-grid { grid-template-columns: 1fr; }
+  .contact-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  header { padding: 12px 20px; }
+  .hide { display: none; }
+  #hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 60px 24px; }
+  section { padding: 64px 24px; }
+  footer { padding: 24px 20px; }
+}
+@media (max-width: 600px) {
+  .grid-presta { grid-template-columns: 1fr; }
+  .atouts-grid { grid-template-columns: 1fr; }
+  .contact-cards { grid-template-columns: 1fr; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+<!-- BANDEAU BBR haut -->
+
+<div class="bbr-top"></div>
+
+<!-- HEADER -->
+
+<header>
+  <a href="#hero" class="logo">
+    <span class="logo-flag">🇫🇷</span>
+    Art &amp; Bâti<em> France</em>
+  </a>
+  <nav>
+    <a href="#prestations" class="hide">Prestations</a>
+    <a href="#pourquoi" class="hide">Nos engagements</a>
+    <a href="#zone" class="hide">Zone</a>
+    <a href="#contact" class="cta-nav">Devis gratuit</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+
+<section id="hero" style="padding:0;">
+  <div class="hero-left">
+    <span class="hero-stripe">🇫🇷 &nbsp; Artisan certifié – Toute la France</span>
+    <h1>
+      <span class="thin">Spécialiste</span>
+      TRAITEMENT<br>
+      <span class="accent">&amp; RÉNOVATION</span>
+      DU BÂTIMENT
+    </h1>
+    <p class="hero-desc">Humidité, bois dégradés, toiture, insectes, ventilation, caméra thermique — Art &amp; Bâti France diagnostique et traite les pathologies de votre bien. Intervention rapide partout en France.</p>
+    <div class="hero-btns">
+      <a href="tel:+33744954482" class="btn-rouge">📞 07 44 95 44 82</a>
+      <a href="#prestations" class="btn-ghost">Nos prestations →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-big">9+</div>
+        <div class="stat-lbl">Spécialités</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-big">100%</div>
+        <div class="stat-lbl">Toute la France</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-big">0€</div>
+        <div class="stat-lbl">Diagnostic offert</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Travaux rénovation bâtiment" />
+    <div class="hero-pill">
+      <div class="pill-ico">📞</div>
+      <div>
+        <div class="pill-lbl">Appelez-nous</div>
+        <div class="pill-val"><a href="tel:+33744954482">07 44 95 44 82</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDEAU BBR séparateur -->
+
+<div class="bbr-band"></div>
+
+<!-- PRESTATIONS -->
+
+<section id="prestations">
+  <span class="s-tag">Nos expertises</span>
+  <h2>NOS PRESTATIONS</h2>
+  <p class="s-sub">Du diagnostic à l'intervention, traitement complet et durable de votre bâtiment. Produits certifiés, devis offert.</p>
+  <div class="grid-presta">
+
+```
+<div class="p-card">
+  <div class="p-card-img-wrap">
+    <img src="https://images.pexels.com/photos/207142/pexels-photo-207142.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Traitement des bois" />
+  </div>
+  <div class="p-card-body">
+    <div class="p-card-name">Traitement des bois</div>
+    <div class="p-card-desc">Protection fongicide et insecticide de la charpente et des boiseries par injection ou pulvérisation professionnelle.</div>
+  </div>
+  <div class="p-card-bar"></div>
+</div>
+
+<div class="p-card">
+  <div class="p-card-img-wrap">
+    <img src="https://images.pexels.com/photos/534151/pexels-photo-534151.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Traitement toiture" />
+  </div>
+  <div class="p-card-body">
+    <div class="p-card-name">Traitement de toiture</div>
+    <div class="p-card-desc">Démoussage, nettoyage et imperméabilisation hydrofuge pour prolonger la durée de vie de votre couverture.</div>
+  </div>
+  <div class="p-card-bar"></div>
+</div>
+
+<div class="p-card">
+  <div class="p-card-img-wrap">
+    <img src="https://images.pexels.com/photos/1080696/pexels-photo-1080696.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Humidité murs" />
+  </div>
+  <div class="p-card-body">
+    <div class="p-card-name">Humidité dans les murs</div>
+    <div class="p-card-desc">Diagnostic et traitement des remontées capillaires, infiltrations et condensation. Assèchement durable des parois.</div>
+  </div>
+  <div class="p-card-bar"></div>
+</div>
+
+<div class="p-card">
+  <div class="p-card-img-wrap">
+    <img src="https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Ventilation VMC" />
+  </div>
+  <div class="p-card-body">
+    <div class="p-card-name">Ventilation (VMC)</div>
+    <div class="p-card-desc">Installation et entretien de systèmes de ventilation mécanique contrôlée simple et double flux.</div>
+  </div>
+  <div class="p-card-bar"></div>
+</div>
+
+<div class="p-card">
+  <div class="p-card-img-wrap">
+    <img src="https://images.pexels.com/photos/3862132/pexels-photo-3862132.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Traitement insectes" />
+  </div>
+  <div class="p-card-body">
+    <div class="p-card-name">Traitement des insectes</div>
+    <div class="p-card-desc">Élimination des insectes xylophages (capricornes, vrillettes, termites) et autres nuisibles par traitement certifié.</div>
+  </div>
+  <div class="p-card-bar"></div>
+</div>
+
+<div class="p-card">
+  <div class="p-card-img-wrap">
+    <img src="https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Hydrofuge ignifuge" />
+  </div>
+  <div class="p-card-body">
+    <div class="p-card-name">Hydrofuge &amp; Ignifuge</div>
+    <div class="p-card-desc">Traitements hydrofuges sur façades et toitures. Protection ignifuge certifiée pour structures bois.</div>
+  </div>
+  <div class="p-card-bar"></div>
+</div>
+
+<div class="p-card">
+  <div class="p-card-img-wrap">
+    <img src="https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Traitement sels cave" />
+  </div>
+  <div class="p-card-body">
+    <div class="p-card-name">Traitement des sels &amp; caves</div>
+    <div class="p-card-desc">Élimination des efflorescences salines, assainissement de cave humide, imperméabilisation complète.</div>
+  </div>
+  <div class="p-card-bar"></div>
+</div>
+
+<div class="p-card">
+  <div class="p-card-img-wrap">
+    <img src="https://images.pexels.com/photos/3862627/pexels-photo-3862627.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Caméra thermique diagnostic" />
+  </div>
+  <div class="p-card-body">
+    <div class="p-card-name">Diagnostic caméra thermique</div>
+    <div class="p-card-desc">Détection infrarouge des ponts thermiques, déperditions de chaleur, infiltrations invisibles et zones humides cachées.</div>
+  </div>
+  <div class="p-card-bar"></div>
+</div>
+
+<div class="p-card">
+  <div class="p-card-img-wrap">
+    <img src="https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Injectés bois" />
+  </div>
+  <div class="p-card-body">
+    <div class="p-card-name">Injectés &amp; imprégnation bois</div>
+    <div class="p-card-desc">Injection curative sous pression dans les bois de charpente, poutres et parquets pour traitement en profondeur.</div>
+  </div>
+  <div class="p-card-bar"></div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- BANDEAU BBR séparateur -->
+
+<div class="bbr-band"></div>
+
+<!-- POURQUOI NOUS -->
+
+<section id="pourquoi">
+  <span class="s-tag" style="color:rgba(255,255,255,0.7);">Nos engagements</span>
+  <h2>POURQUOI CHOISIR<br>ART &amp; BÂTI FRANCE ?</h2>
+  <p class="s-sub">Des professionnels formés, des produits homologués, un suivi rigoureux du début à la fin de chaque chantier.</p>
+  <div class="atouts-grid">
+    <div class="atout-card">
+      <div class="atout-ico">🔍</div>
+      <div class="atout-title">Diagnostic gratuit sur place</div>
+      <div class="atout-desc">Nous évaluons les désordres avant toute intervention, sans engagement de votre part.</div>
+    </div>
+    <div class="atout-card">
+      <div class="atout-ico">📷</div>
+      <div class="atout-title">Caméra thermique incluse</div>
+      <div class="atout-desc">Détection infrarouge des zones cachées : humidité, ponts thermiques, infiltrations invisibles à l'œil nu.</div>
+    </div>
+    <div class="atout-card">
+      <div class="atout-ico">✅</div>
+      <div class="atout-title">Produits certifiés NF</div>
+      <div class="atout-desc">Tous nos produits de traitement sont homologués et conformes aux normes françaises en vigueur.</div>
+    </div>
+    <div class="atout-card">
+      <div class="atout-ico">📋</div>
+      <div class="atout-title">Devis clair et détaillé</div>
+      <div class="atout-desc">Pas de mauvaise surprise — chaque poste est expliqué avant le démarrage du chantier.</div>
+    </div>
+    <div class="atout-card">
+      <div class="atout-ico">🇫🇷</div>
+      <div class="atout-title">Intervention toute la France</div>
+      <div class="atout-desc">Déplacement sur tout le territoire métropolitain avec des créneaux adaptés à vos disponibilités.</div>
+    </div>
+    <div class="atout-card">
+      <div class="atout-ico">⚡</div>
+      <div class="atout-title">Réactivité &amp; rapidité</div>
+      <div class="atout-desc">Prise de rendez-vous rapide, équipe réactive, délais respectés du début à la fin.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDEAU BBR séparateur -->
+
+<div class="bbr-band"></div>
+
+<!-- ZONE -->
+
+<section id="zone" style="background:#fff;">
+  <div class="zone-grid">
+    <div>
+      <span class="s-tag">Déplacements</span>
+      <h2>INTERVENTION<br>TOUTE LA FRANCE 🇫🇷</h2>
+      <p class="s-sub" style="margin-bottom:16px;">Art &amp; Bâti France se déplace chez vous où que vous soyez en France métropolitaine. Contactez-nous pour fixer un rendez-vous diagnostic.</p>
+      <div class="region-grid">
+        <span class="r-tag">Île-de-France</span>
+        <span class="r-tag">Normandie</span>
+        <span class="r-tag">Bretagne</span>
+        <span class="r-tag">Pays de la Loire</span>
+        <span class="r-tag">Centre-Val de Loire</span>
+        <span class="r-tag">Hauts-de-France</span>
+        <span class="r-tag">Grand Est</span>
+        <span class="r-tag">Bourgogne-FC</span>
+        <span class="r-tag">Auvergne-RA</span>
+        <span class="r-tag">PACA</span>
+        <span class="r-tag">Occitanie</span>
+        <span class="r-tag">Nouvelle-Aquitaine</span>
+      </div>
+    </div>
+    <div class="zone-img-wrap">
+      <img src="https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg?auto=compress&cs=tinysrgb&w=700" alt="France intervention nationale" />
+      <span class="zone-badge">🇫🇷 Toute la France</span>
+    </div>
+  </div>
+</section>
+
+<!-- BANDEAU BBR séparateur -->
+
+<div class="bbr-band"></div>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <span class="s-tag" style="color:rgba(255,255,255,0.6);">Nous joindre</span>
+  <h2 style="color:#fff;">CONTACTEZ-NOUS</h2>
+  <p class="s-sub">Devis gratuit, diagnostic offert. Nous répondons rapidement.</p>
+  <div class="contact-cards">
+    <div class="c-card">
+      <div class="c-icon">📞</div>
+      <div class="c-lbl">Téléphone</div>
+      <div class="c-val"><a href="tel:+33744954482">07 44 95 44 82</a></div>
+    </div>
+    <div class="c-card">
+      <div class="c-icon">✉️</div>
+      <div class="c-lbl">Email</div>
+      <div class="c-val"><a href="mailto:artetbatifrance@gmail.com">artetbatifrance@gmail.com</a></div>
+    </div>
+    <div class="c-card">
+      <div class="c-icon">🕐</div>
+      <div class="c-lbl">Disponibilités</div>
+      <div class="c-val">Lun – Sam · 8h – 19h</div>
+    </div>
+  </div>
+  <div class="cta-big">
+    <h3>OBTENEZ VOTRE DEVIS GRATUIT 🇫🇷</h3>
+    <p>Appelez-nous maintenant — intervention partout en France.</p>
+    <a href="tel:+33744954482" class="btn-rouge" style="font-size:1.1rem; padding:18px 40px;">📞 &nbsp;07 44 95 44 82</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<div class="bbr-footer"></div>
+<footer>
+  <div class="f-logo">🇫🇷 &nbsp;Art &amp; Bâti<em> France</em></div>
+  <div class="f-info">Rénovation &amp; Traitement du Bâtiment – Toute la France</div>
+  <div class="f-info">Auto-entrepreneur – SIRET disponible sur demande</div>
+</footer>
+
+</body>
+</html>
